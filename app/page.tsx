@@ -2,6 +2,7 @@ import { posts } from "@/.velite";
 import TagList from "@/components/tag-list";
 import PostListItem from "@/components/post-list-item";
 import Pagination from "@/components/pagination";
+import getSortedPublishedPosts from "@/util/post";
 
 /*
   Home으로 접속 시 전체 포스트 목록 조회
@@ -14,13 +15,11 @@ interface HomeProps {
 export default async function Home({ searchParams }: HomeProps) {
   const { tag, page } = await searchParams;
 
-  const published = posts
-    .filter((post) => post.published)
-    .sort((a, b) => (a.date > b.date ? -1 : 1));
+  const published = getSortedPublishedPosts(posts);
 
-  const filtered = (
-    tag ? published.filter((post) => post.tags.includes(tag)) : published
-  ).sort((a, b) => (a.date > b.date ? -1 : 1));
+  const filtered = tag
+    ? published.filter((post) => post.tags.includes(tag))
+    : published;
 
   // 페이징 처리
   const PAGE_SIZE = 5;
