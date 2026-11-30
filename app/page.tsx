@@ -2,7 +2,7 @@ import { posts } from "@/.velite";
 import TagList from "@/components/tag-list";
 import PostListItem from "@/components/post-list-item";
 import Pagination from "@/components/pagination";
-import getSortedPublishedPosts from "@/util/post";
+import { getSortedPublishedPosts } from "@/util/post";
 
 /*
   Home으로 접속 시 전체 포스트 목록 조회
